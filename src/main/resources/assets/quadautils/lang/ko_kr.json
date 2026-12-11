@@ -1,0 +1,14 @@
+{
+	"quadautils.config.title": "QuadaUtils 설정",
+	"quadautils.config.resource_nested": "리소스팩 하위 폴더",
+	"quadautils.config.shader_nested": "셰이더팩 하위 폴더",
+	"quadautils.config.hide_warning": "다이얼로그 경고 끄기",
+	"quadautils.config.hide_help": "F3 Help 숨기기",
+	"quadautils.config.window_title": "창 제목 바꾸기",
+	"quadautils.config.title_format": "창 제목 꼴",
+	"quadautils.config.title_hint": "%version% = 게임 판 · %player% = 접속 이름",
+	"quadautils.config.resource_ignore": "리소스팩 무시 규칙",
+	"quadautils.config.shader_ignore": "셰이더팩 무시 규칙",
+	"quadautils.config.ignore_hint": "한 줄에 하나 · # 주석 · / 없으면 이름(어디든) · / 있으면 경로 · * ? ** 글롭",
+	"quadautils.config.defaults": "기본값"
+}

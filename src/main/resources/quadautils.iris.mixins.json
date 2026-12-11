@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "kr.asmbl.quadautils.mixin.iris",
+	"plugin": "kr.asmbl.quadautils.mixin.QuMixinPlugin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ShaderpackDirectoryManagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

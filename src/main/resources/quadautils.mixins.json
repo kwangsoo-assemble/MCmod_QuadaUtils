@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "kr.asmbl.quadautils.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"DebugHelpMixin",
+		"FolderRepositorySourceAccessor",
+		"DialogScreenMixin",
+		"MinecraftTitleMixin",
+		"PackRepositoryMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

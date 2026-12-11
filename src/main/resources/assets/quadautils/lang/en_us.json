@@ -1,0 +1,14 @@
+{
+	"quadautils.config.title": "QuadaUtils Settings",
+	"quadautils.config.resource_nested": "Nested resource packs",
+	"quadautils.config.shader_nested": "Nested shader packs",
+	"quadautils.config.hide_warning": "Hide dialog warning",
+	"quadautils.config.hide_help": "Hide F3 Help",
+	"quadautils.config.window_title": "Custom window title",
+	"quadautils.config.title_format": "Window title format",
+	"quadautils.config.title_hint": "%version% = game version · %player% = player name",
+	"quadautils.config.resource_ignore": "Resource pack ignore rules",
+	"quadautils.config.shader_ignore": "Shader pack ignore rules",
+	"quadautils.config.ignore_hint": "One per line · # comment · no / = name (anywhere) · with / = path · * ? ** globs",
+	"quadautils.config.defaults": "Defaults"
+}

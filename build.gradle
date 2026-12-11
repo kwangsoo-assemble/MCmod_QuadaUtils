@@ -1,0 +1,59 @@
+plugins {
+	// 26.x 는 난독화가 없다 — 매핑 없는 Loom
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Mod Menu 는 있을 때만 — 설정 화면 진입(ModMenuEntry) 하나에만 닿는다
+	compileOnly files(".libs/${project.modmenu_jar}")
+
+	// 무시 규칙 · 셰이더 목록 · 설정 파일 — 마인크래프트 없이 돈다
+	testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	def props = ["version": project.version]
+	inputs.properties props
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def name = project.base.archivesName.get()
+	// MPL-2.0 본문과 옮긴 코드의 고지는 jar 와 같이 다닌다
+	["LICENSE", "THIRD_PARTY_LICENSES"].each { notice ->
+		from(notice) {
+			rename { "${it}_${name}" }
+		}
+	}
+}

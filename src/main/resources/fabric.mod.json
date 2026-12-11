@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "quadautils",
+	"version": "${version}",
+	"name": "QuadaUtils",
+	"description": "Small client utilities: resource and shader packs in sub-folders (listed as folder/pack) with ignore rules, hide the dialog warning icon, custom window title, hide the F3 Help group.",
+	"authors": [
+		"kwangsoo"
+	],
+	"contact": {
+		"sources": "https://github.com/kwangsoo-assemble/MCmod_QuadaUtils"
+	},
+	"license": "MPL-2.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"kr.asmbl.quadautils.QuadaUtils"
+		],
+		"modmenu": [
+			"kr.asmbl.quadautils.config.ModMenuEntry"
+		]
+	},
+	"mixins": [
+		{
+			"config": "quadautils.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "quadautils.iris.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25"
+	},
+	"suggests": {
+		"iris": "*",
+		"modmenu": "*"
+	}
+}

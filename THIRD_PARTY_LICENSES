@@ -1,0 +1,53 @@
+QuadaUtils is licensed under the Mozilla Public License 2.0 (see LICENSE).
+It contains code ported or adapted from, or is based on ideas from, the following projects.
+
+================================================================================
+Recursive Resources — https://github.com/enjarai/recursive-resources
+(via the quadaFork: https://github.com/kwangsoo-assemble/MCmod_RecursiveResources_quadaFork)
+License: Mozilla Public License 2.0 (same as this mod; full text in LICENSE)
+Used in: src/main/java/kr/asmbl/quadautils/scan/ShaderpackTree.java,
+         src/main/java/kr/asmbl/quadautils/scan/NestedPackFinder.java,
+         src/main/java/kr/asmbl/quadautils/packs/NestedPackSource.java,
+         src/main/java/kr/asmbl/quadautils/mixin/PackRepositoryMixin.java,
+         src/main/java/kr/asmbl/quadautils/mixin/QuMixinPlugin.java,
+         src/main/java/kr/asmbl/quadautils/mixin/iris/ShaderpackDirectoryManagerMixin.java
+Each file keeps its MPL-2.0 header and says what was changed.
+================================================================================
+
+================================================================================
+No Dialog Warning — https://github.com/lumiscosity/no-dialog-warning
+Author: lumiscosity · License: MIT
+Used in: src/main/java/kr/asmbl/quadautils/mixin/DialogScreenMixin.java
+The same two injection points are targeted; the code was written anew for
+QuadaUtils (setting switch, @WrapWithCondition). Credited here as the source
+of the approach.
+================================================================================
+
+MIT License
+
+Copyright (c) lumiscosity
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Custom Window Title — https://github.com/chylex/Minecraft-Window-Title
+Author: chylex · License: Unlicense (public domain)
+Used in: src/main/java/kr/asmbl/quadautils/mixin/MinecraftTitleMixin.java
+Idea only (custom window title with placeholders); no code was copied.
+================================================================================
