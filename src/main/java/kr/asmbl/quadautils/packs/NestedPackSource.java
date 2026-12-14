@@ -48,11 +48,11 @@ public final class NestedPackSource implements RepositorySource {
 		try {
 			r = NestedPackFinder.find(root, QuadaUtils.resourceRules());
 		} catch (Exception e) {
-			QuadaUtils.LOGGER.warn("하위 폴더 리소스팩을 찾지 못했다 — 최상위 팩만 보인다", e);
+			QuadaUtils.LOGGER.warn("하위 폴더 리소스팩을 찾지 못했다. 최상위 팩만 보인다", e);
 			return;
 		}
 		if (r.truncated()) {
-			QuadaUtils.LOGGER.warn("하위 폴더 리소스팩 찾기가 폴더 {} 개에서 멈췄다 — 큰 폴더를 무시 규칙에 넣어 주세요", NestedPackFinder.MAX_FOLDERS);
+			QuadaUtils.LOGGER.warn("하위 폴더 리소스팩 찾기가 폴더 {} 개에서 멈췄다. 큰 폴더를 무시 규칙에 넣어 주세요", NestedPackFinder.MAX_FOLDERS);
 		}
 		for (NestedPackFinder.Found f : r.packs()) {
 			Pack.ResourcesSupplier supplier = f.zip()

@@ -8,7 +8,7 @@
 
 | Item | Value |
 |---|---|
-| Version | `0.1.1` |
+| Version | `0.1.2` |
 | Target | Minecraft 26.4 · Fabric · **client only** |
 | Requires | Fabric Loader 0.20.1+ · Java 25 (no Fabric API needed) |
 | Works with | Iris (nested shader packs — without it only that feature is off) · Mod Menu (settings screen) |
@@ -113,7 +113,7 @@ Full notices in `THIRD_PARTY_LICENSES`.
 
 | 항목 | 값 |
 |---|---|
-| 버전 | `0.1.1` |
+| 버전 | `0.1.2` |
 | 타깃 | Minecraft 26.4 · Fabric · **클라이언트 전용** |
 | 의존 | Fabric Loader 0.20.1+ · Java 25 (Fabric API 필요 없음) |
 | 함께 쓰면 | Iris(셰이더팩 하위 폴더 — 없으면 그 기능만 빠진다) · Mod Menu(설정 화면 진입) |

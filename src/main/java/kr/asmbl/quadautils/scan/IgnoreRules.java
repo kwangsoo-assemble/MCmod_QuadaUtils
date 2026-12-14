@@ -51,7 +51,7 @@ public final class IgnoreRules {
 			boolean path = s.indexOf('/') >= 0;
 			while (s.startsWith("/")) s = s.substring(1);
 			if (s.isEmpty()) {
-				warn.accept("빈 규칙(«/» 뿐): " + raw);
+				warn.accept("빈 규칙(</> 뿐): " + raw);
 				continue;
 			}
 			Pattern p = Pattern.compile(globToRegex(s.toLowerCase(Locale.ROOT)));

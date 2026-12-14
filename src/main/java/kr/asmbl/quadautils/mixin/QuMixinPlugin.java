@@ -21,7 +21,7 @@ public final class QuMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public void onLoad(String mixinPackage) {
 		if (!IRIS) {
-			org.slf4j.LoggerFactory.getLogger("QuadaUtils").info("Iris 가 없다 — 셰이더팩 하위 폴더 기능은 빠진다");
+			org.slf4j.LoggerFactory.getLogger("QuadaUtils").info("Iris 가 없다. 셰이더팩 하위 폴더 기능은 빠진다");
 		}
 	}
 

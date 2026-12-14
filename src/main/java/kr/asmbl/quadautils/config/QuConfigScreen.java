@@ -136,7 +136,7 @@ public final class QuConfigScreen extends Screen {
 		try {
 			c.save(QuadaUtils.configFile());
 		} catch (IOException e) {
-			QuadaUtils.LOGGER.warn("설정을 저장하지 못했다 — 이번 실행에만 쓴다", e);
+			QuadaUtils.LOGGER.warn("설정을 저장하지 못했다. 이번 실행에만 쓴다", e);
 		}
 		QuadaUtils.apply(c);
 		// 창 제목은 그 자리에서 · 팩 목록은 다음에 팩 화면을 열 때(바닐라 · Iris 가 그때 다시 찾는다)

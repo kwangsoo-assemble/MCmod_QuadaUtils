@@ -28,7 +28,7 @@ public final class QuadaUtils implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		QuConfig c = config();
-		LOGGER.info("QuadaUtils 켜짐 — 리소스팩 하위 폴더 {} · 셰이더팩 하위 폴더 {} · 다이얼로그 경고 끄기 {} · 창 제목 {} · F3 Help 숨김 {}",
+		LOGGER.info("QuadaUtils 켜짐: 리소스팩 하위 폴더 {}, 셰이더팩 하위 폴더 {}, 다이얼로그 경고 끄기 {}, 창 제목 {}, F3 Help 숨김 {}",
 				c.resourcePacks.nested, c.shaderPacks.nested, c.dialog.hideWarning, c.windowTitle.enabled, c.debug.hideHelp);
 	}
 
