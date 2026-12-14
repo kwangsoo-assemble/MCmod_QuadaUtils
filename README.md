@@ -8,7 +8,7 @@
 
 | Item | Value |
 |---|---|
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Target | Minecraft 26.4 · Fabric · **client only** |
 | Requires | Fabric Loader 0.20.1+ · Java 25 (no Fabric API needed) |
 | Works with | Iris (nested shader packs — without it only that feature is off) · Mod Menu (settings screen) |
@@ -20,19 +20,19 @@ Every feature can be turned off in the settings; turned off, the game behaves li
 
 ### ① Resource packs in sub-folders
 
-Resource packs inside folders under `resourcepacks/` show up in the vanilla resource pack screen as `folder/…/pack`.
+Resource packs inside folders under `resourcepacks/` show up in the vanilla resource pack screen under their own name · hover a pack to see its folder path.
 
 ```
 resourcepacks/
   BasePack/                        ← top-level pack · vanilla as is, «BasePack»
   RaD_ResourcePacks/               ← group folder · not listed · walked into
-    Daily/§cCore System/           ← listed «RaD_ResourcePacks/Daily/» (gray) + «Core System» (its own colors)
-    Daily/old.zip                  ← listed «RaD_ResourcePacks/Daily/» + «old.zip»
+    Daily/§cCore System/           ← listed «Core System» (its own colors) · tooltip «RaD_ResourcePacks/Daily/» (gray) + «Core System»
+    Daily/old.zip                  ← listed «old.zip» · tooltip «RaD_ResourcePacks/Daily/» + «old.zip»
 ```
 
 - A pack is a folder with `pack.mcmeta` **directly inside**, or a `.zip` · the walk stops at a pack · no depth limit
 - Pack ids are vanilla-style `file/<relative path>` — packs enabled in `options.txt` stay enabled (same ids as Recursive Resources)
-- No folder-tree screen and no `folder.json` — one list with path names
+- No folder-tree screen and no `folder.json` — one list of pack names, the path in the tooltip
 - A pack added deep inside a folder while the screen is open appears after reopening the screen (vanilla only watches the first sub-folder level)
 - A single scan stops after 20000 folders with a warning in the log — put huge folders in the ignore rules
 
@@ -41,6 +41,7 @@ resourcepacks/
 Shader packs inside folders under `shaderpacks/` show up in the Iris shader list and can be applied.
 
 - A pack is a folder with `shaders/` **directly inside**, or a `.zip` · up to 4 levels deep · the walk stops at a pack
+- A nested pack is listed by its own name (long paths are no longer cut off) · hover it to see the folder path
 - Packs directly in `shaderpacks/` keep their usual names · Iris saves a nested pack's settings next to it
 - Without Iris only this feature is off; the game starts as usual
 
@@ -112,7 +113,7 @@ Full notices in `THIRD_PARTY_LICENSES`.
 
 | 항목 | 값 |
 |---|---|
-| 버전 | `0.1.0` |
+| 버전 | `0.1.1` |
 | 타깃 | Minecraft 26.4 · Fabric · **클라이언트 전용** |
 | 의존 | Fabric Loader 0.20.1+ · Java 25 (Fabric API 필요 없음) |
 | 함께 쓰면 | Iris(셰이더팩 하위 폴더 — 없으면 그 기능만 빠진다) · Mod Menu(설정 화면 진입) |
@@ -124,19 +125,19 @@ Full notices in `THIRD_PARTY_LICENSES`.
 
 ### ① 리소스팩 하위 폴더
 
-`resourcepacks/` 아래 폴더 안에 둔 리소스팩도 바닐라 리소스팩 화면에 `폴더/…/팩` 으로 뜬다.
+`resourcepacks/` 아래 폴더 안에 둔 리소스팩도 바닐라 리소스팩 화면에 팩 이름으로 뜬다 · 마우스를 올리면 폴더 경로가 툴팁으로 보인다.
 
 ```
 resourcepacks/
   기본팩/                          ← 바로 아래 팩 · 바닐라 그대로 «기본팩»
   RaD_ResourcePacks/               ← 묶음 폴더 · 목록에 안 뜸 · 안으로
-    Daily/§c코어 시스템/            ← 목록 «RaD_ResourcePacks/Daily/» (회색) + «코어 시스템» (원래 색)
-    Daily/옛팩.zip                 ← 목록 «RaD_ResourcePacks/Daily/» + «옛팩.zip»
+    Daily/§c코어 시스템/            ← 목록 «코어 시스템» (원래 색) · 툴팁 «RaD_ResourcePacks/Daily/» (회색) + «코어 시스템»
+    Daily/옛팩.zip                 ← 목록 «옛팩.zip» · 툴팁 «RaD_ResourcePacks/Daily/» + «옛팩.zip»
 ```
 
 - 팩 = 폴더 **바로 아래** `pack.mcmeta` 가 있거나 `.zip` · 팩을 만나면 그 안으로 안 내려간다 · 깊이 제한 없음
 - 팩 ID 는 바닐라와 같은 `file/<상대 경로>` 다 — `options.txt` 에 켠 팩이 그대로 남는다(Recursive Resources 의 ID 와도 같다)
-- 폴더 트리 화면 · `folder.json` 은 없다 — 목록 하나에 경로 이름으로 보인다
+- 폴더 트리 화면 · `folder.json` 은 없다 — 목록 하나에 팩 이름으로 보이고 경로는 툴팁에 있다
 - 화면을 연 채로 깊은 폴더에 팩을 넣으면 화면을 다시 열어야 보인다(바닐라 폴더 감시가 바로 아래 폴더까지만 본다)
 - 한 번에 폴더 20000 개를 넘게 훑으면 멈추고 로그에 경고한다 — 큰 폴더는 무시 규칙에 넣는다
 
@@ -145,6 +146,7 @@ resourcepacks/
 `shaderpacks/` 아래 폴더 안에 둔 셰이더팩도 Iris 셰이더 목록에 뜨고 켤 수 있다.
 
 - 팩 = 폴더 **바로 아래** `shaders/` 가 있거나 `.zip` · 안으로 최대 4단계 · 팩을 만나면 그 안으로 안 내려간다
+- 하위 팩은 목록에 팩 이름만 보인다(긴 경로가 잘리지 않는다) · 마우스를 올리면 폴더 경로가 툴팁으로 보인다
 - `shaderpacks/` 바로 아래 팩은 이름이 원래 그대로 · 하위 팩의 셰이더 설정은 Iris 가 팩 옆에 저장한다
 - Iris 가 없으면 이 기능만 빠지고 게임은 그대로 뜬다
 

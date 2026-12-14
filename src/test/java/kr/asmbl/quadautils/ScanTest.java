@@ -13,6 +13,7 @@ import java.util.List;
 import kr.asmbl.quadautils.config.QuConfig;
 import kr.asmbl.quadautils.scan.IgnoreRules;
 import kr.asmbl.quadautils.scan.NestedPackFinder;
+import kr.asmbl.quadautils.scan.PackPath;
 import kr.asmbl.quadautils.scan.ShaderpackTree;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -130,6 +131,17 @@ class ScanTest {
 		NestedPackFinder.Found f = NestedPackFinder.find(root, IgnoreRules.NONE).packs().get(0);
 		assertEquals("RaD/.프로젝트/", f.folderPart());
 		assertEquals("§c코어 시스템", f.name());
+	}
+
+	@Test
+	void packPath() {
+		assertTrue(PackPath.nested("RaD/.프로젝트/§c코어 시스템"));
+		assertFalse(PackPath.nested("rad_font_1218"));
+		assertEquals("RaD/묶음/", PackPath.folder("RaD/§b묶음/§c코어 시스템"), "폴더 부분은 서식을 지운다");
+		assertEquals("§c코어 시스템", PackPath.name("RaD/§b묶음/§c코어 시스템"), "이름은 서식 그대로");
+		assertEquals("", PackPath.folder("pack.zip"));
+		assertEquals("pack.zip", PackPath.name("pack.zip"));
+		assertEquals("BSL.zip", PackPath.name("묶음/BSL.zip"), "셰이더팩 zip 도 이름만");
 	}
 
 	@Test

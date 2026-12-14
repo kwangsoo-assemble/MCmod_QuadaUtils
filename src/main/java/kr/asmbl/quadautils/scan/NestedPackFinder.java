@@ -35,14 +35,12 @@ public final class NestedPackFinder {
 
 		/** 폴더 부분({@code §} 서식을 지우고 끝 {@code /} 포함) — 최상위면 빈 글. */
 		public String folderPart() {
-			int slash = rel.lastIndexOf('/');
-			return slash < 0 ? "" : ShaderpackTree.removeFormatting(rel.substring(0, slash + 1));
+			return PackPath.folder(rel);
 		}
 
 		/** 팩 이름(서식 그대로). */
 		public String name() {
-			int slash = rel.lastIndexOf('/');
-			return slash < 0 ? rel : rel.substring(slash + 1);
+			return PackPath.name(rel);
 		}
 	}
 

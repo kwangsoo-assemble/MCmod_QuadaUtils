@@ -5,6 +5,7 @@
 	"plugin": "kr.asmbl.quadautils.mixin.QuMixinPlugin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"ShaderPackEntryMixin",
 		"ShaderpackDirectoryManagerMixin"
 	],
 	"injectors": {

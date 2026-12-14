@@ -4,7 +4,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  *
  * Based on Recursive Resources quadaFork (nl.enjarai.recursiveresources.pack.NestedFolderPackProvider, MPL-2.0).
- * Changed for QuadaUtils: ignore rules, «folder/…/pack» titles, 26.4 pack API.
+ * Changed for QuadaUtils: ignore rules, pack-name titles with a folder-path tooltip, 26.4 pack API.
  */
 package kr.asmbl.quadautils.packs;
 
@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import kr.asmbl.quadautils.QuadaUtils;
 import kr.asmbl.quadautils.scan.NestedPackFinder;
+import kr.asmbl.quadautils.scan.PackPath;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.packs.FilePackResources;
@@ -29,7 +30,7 @@ import net.minecraft.server.packs.repository.RepositorySource;
  * ID 는 바닐라 · 옛 Recursive Resources 와 같은 {@code file/<상대 경로>}(options.txt 가 그대로 이어진다).
  */
 public final class NestedPackSource implements RepositorySource {
-	/** 폴더 부분 글 색 — 바닐라 팩 설명 글과 비슷한 밝기. */
+	/** 툴팁의 폴더 부분 글 색 — 바닐라 팩 설명 글과 비슷한 밝기. */
 	public static final int FOLDER_COLOR = 0xA0A0A0;
 
 	private final Path root;
@@ -57,18 +58,21 @@ public final class NestedPackSource implements RepositorySource {
 			Pack.ResourcesSupplier supplier = f.zip()
 					? new FilePackResources.FileResourcesSupplier(f.path())
 					: new PathPackResources.PathResourcesSupplier(f.path());
-			PackLocationInfo info = new PackLocationInfo(f.id(), title(f), PackSource.DEFAULT, Optional.empty());
+			PackLocationInfo info = new PackLocationInfo(f.id(), Component.literal(f.name()), PackSource.DEFAULT, Optional.empty());
 			// pack.mcmeta 가 깨졌으면 null — 그 팩만 빠진다(바닐라와 같음)
 			Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES, selection);
 			if (pack != null) out.accept(pack);
 		}
 	}
 
-	/** 회색 폴더 경로 + 원래 팩 이름 — 부모 색이 자식에 번지지 않게 빈 글에 둘을 따로 붙인다. */
-	static Component title(NestedPackFinder.Found f) {
+	/**
+	 * 툴팁 글 — 회색 폴더 경로 + 원래 팩 이름(리소스팩 · 셰이더팩 같이 쓴다).
+	 * 목록 제목은 이름만이라 경로가 길어도 이름이 잘리지 않는다 · 부모 색이 자식에 번지지 않게 빈 글에 둘을 따로 붙인다.
+	 */
+	public static Component pathTooltip(String rel) {
 		MutableComponent t = Component.empty();
-		String folder = f.folderPart();
+		String folder = PackPath.folder(rel);
 		if (!folder.isEmpty()) t.append(Component.literal(folder).withColor(FOLDER_COLOR));
-		return t.append(Component.literal(f.name()));
+		return t.append(Component.literal(PackPath.name(rel)));
 	}
 }
