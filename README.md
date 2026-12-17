@@ -1,6 +1,6 @@
 # MCmod_QuadaUtils
 
-> A Fabric mod with small client utilities for Minecraft **26.4** in one jar — resource and shader packs in sub-folders, path ignore rules, hide the dialog warning icon, custom window title, hide the F3 Help group.
+> A Fabric mod with small client utilities for Minecraft **26.4.1** in one jar — resource and shader packs in sub-folders, path ignore rules, hide the dialog warning icon, custom window title, hide the F3 Help group.
 
 > This mod was written with an AI coding tool (Claude Code) and is checked by the maintainer in real use.
 
@@ -9,7 +9,7 @@
 | Item | Value |
 |---|---|
 | Version | `0.1.2` |
-| Target | Minecraft 26.4 · Fabric · **client only** |
+| Target | Minecraft 26.4.1 · Fabric · **client only** |
 | Requires | Fabric Loader 0.20.1+ · Java 25 (no Fabric API needed) |
 | Works with | Iris (nested shader packs — without it only that feature is off) · Mod Menu (settings screen) |
 | Settings | `config/quadautils.json` · Mod Menu → QuadaUtils |
@@ -69,7 +69,7 @@ Removes the warning icon next to the title of vanilla dialogs (the «sent by the
 
 Sets the window title to any text · default `Minecraft %version% - %player%`.
 
-- `%version%` = game version (e.g. `26.4`) · `%player%` = player name · unknown `%…%` stay as written
+- `%version%` = game version (e.g. `26.4.1`) · `%player%` = player name · unknown `%…%` stay as written
 - Pressing «Done» in the settings screen changes it at once · it stays when joining or leaving a world
 - The window icon is not changed
 
@@ -105,7 +105,7 @@ Full notices in `THIRD_PARTY_LICENSES`.
 
 # 한국어
 
-> Minecraft **26.4** 클라이언트 편의 기능을 한 jar 에 담은 Fabric 모드다 — 하위 폴더 리소스팩 · 셰이더팩, 경로 무시 규칙, 다이얼로그 경고 아이콘 끄기, 창 제목 바꾸기, F3 Help 숨기기.
+> Minecraft **26.4.1** 클라이언트 편의 기능을 한 jar 에 담은 Fabric 모드다 — 하위 폴더 리소스팩 · 셰이더팩, 경로 무시 규칙, 다이얼로그 경고 아이콘 끄기, 창 제목 바꾸기, F3 Help 숨기기.
 
 > 이 모드는 AI 코딩 도구(Claude Code)로 작성했고 유지보수자가 실제 사용으로 확인한다.
 
@@ -114,7 +114,7 @@ Full notices in `THIRD_PARTY_LICENSES`.
 | 항목 | 값 |
 |---|---|
 | 버전 | `0.1.2` |
-| 타깃 | Minecraft 26.4 · Fabric · **클라이언트 전용** |
+| 타깃 | Minecraft 26.4.1 · Fabric · **클라이언트 전용** |
 | 의존 | Fabric Loader 0.20.1+ · Java 25 (Fabric API 필요 없음) |
 | 함께 쓰면 | Iris(셰이더팩 하위 폴더 — 없으면 그 기능만 빠진다) · Mod Menu(설정 화면 진입) |
 | 설정 | `config/quadautils.json` · Mod Menu → QuadaUtils |
@@ -174,7 +174,7 @@ RaD_ResourcePacks/RaD_ResourcePacks_Security/백업   ← / 가 있으면 팩 �
 
 창 제목을 원하는 글로 바꾼다 · 기본 `Minecraft %version% - %player%`.
 
-- `%version%` = 게임 판(예: `26.4`) · `%player%` = 접속 이름 · 모르는 `%…%` 는 그대로 둔다
+- `%version%` = 게임 판(예: `26.4.1`) · `%player%` = 접속 이름 · 모르는 `%…%` 는 그대로 둔다
 - 설정 화면에서 «완료» 를 누르면 바로 바뀐다 · 월드에 들어가고 나갈 때도 이 제목이 남는다
 - 창 아이콘은 바꾸지 않는다
 
