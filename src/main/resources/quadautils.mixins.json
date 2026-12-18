@@ -6,6 +6,7 @@
 	"client": [
 		"DebugHelpMixin",
 		"FolderRepositorySourceAccessor",
+		"HudTitleScaleMixin",
 		"DialogScreenMixin",
 		"MinecraftTitleMixin",
 		"PackEntryMixin",

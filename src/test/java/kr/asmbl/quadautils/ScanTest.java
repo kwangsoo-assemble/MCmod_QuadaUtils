@@ -175,6 +175,23 @@ class ScanTest {
 		assertEquals("T %player%", partial.windowTitle.format);
 		assertTrue(partial.windowTitle.enabled);
 		assertTrue(partial.resourcePacks.nested, "없던 칸은 기본값");
+		assertTrue(partial.hudTitle.enabled, "옛 파일에 없던 타이틀 칸은 기본값");
+		assertEquals(50, partial.hudTitle.scale);
+		assertEquals(0.5f, partial.hudTitle.factor());
+	}
+
+	@Test
+	void hudTitleFactor() {
+		QuConfig.HudTitle t = new QuConfig.HudTitle();
+		t.scale = 300;
+		assertEquals(2.0f, t.factor(), "위 끝 200");
+		t.scale = 1;
+		assertEquals(0.1f, t.factor(), "아래 끝 10");
+		t.scale = 100;
+		assertEquals(1.0f, t.factor());
+		t.scale = 50;
+		t.enabled = false;
+		assertEquals(1.0f, t.factor(), "끄면 바닐라 크기");
 	}
 
 	@Test

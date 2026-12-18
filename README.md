@@ -8,7 +8,7 @@
 
 | Item | Value |
 |---|---|
-| Version | `0.1.2` |
+| Version | `0.1.3` |
 | Target | Minecraft 26.4.1 · Fabric · **client only** |
 | Requires | Fabric Loader 0.20.1+ · Java 25 (no Fabric API needed) |
 | Works with | Iris (nested shader packs — without it only that feature is off) · Mod Menu (settings screen) |
@@ -77,10 +77,18 @@ Sets the window title to any text · default `Minecraft %version% - %player%`.
 
 Hides the Help group (key hints) on the F3 debug screen.
 
+### ⑦ Title size
+
+Scales the on-screen title and subtitle together by one factor · default 50 % (half of vanilla).
+
+- 10 ~ 200 % · 100 = vanilla size · turned off, vanilla as is
+- Position (screen center) · shadow · fade stay vanilla · only the size changes
+- Pressing «Done» in the settings screen applies from the next title
+
 ## Settings screen
 
 Mod Menu → QuadaUtils → settings.
-Five on/off buttons · one line for the title format · two multi-line boxes for ignore rules · Defaults / Cancel / Done.
+Six on/off buttons · one line for the title format · one box for the title size · two multi-line boxes for ignore rules · Defaults / Cancel / Done.
 A broken settings file is not touched; the mod runs with defaults and logs one warning.
 
 ## Build
@@ -113,7 +121,7 @@ Full notices in `THIRD_PARTY_LICENSES`.
 
 | 항목 | 값 |
 |---|---|
-| 버전 | `0.1.2` |
+| 버전 | `0.1.3` |
 | 타깃 | Minecraft 26.4.1 · Fabric · **클라이언트 전용** |
 | 의존 | Fabric Loader 0.20.1+ · Java 25 (Fabric API 필요 없음) |
 | 함께 쓰면 | Iris(셰이더팩 하위 폴더 — 없으면 그 기능만 빠진다) · Mod Menu(설정 화면 진입) |
@@ -182,10 +190,18 @@ RaD_ResourcePacks/RaD_ResourcePacks_Security/백업   ← / 가 있으면 팩 �
 
 F3 디버그 화면의 Help 묶음(단축키 안내)을 숨긴다.
 
+### ⑦ 타이틀 크기
+
+화면 타이틀과 부제를 한 배율로 함께 줄이거나 키운다 · 기본 50 %(바닐라의 절반).
+
+- 10 ~ 200 % · 100 = 바닐라 크기 · 끄면 바닐라 그대로
+- 자리(화면 가운데) · 그림자 · 페이드는 바닐라 그대로 · 크기만 바뀐다
+- 설정 화면에서 «완료» 를 누르면 다음 타이틀부터 바뀐다
+
 ## 설정 화면
 
 Mod Menu → QuadaUtils → 설정.
-켜기 단추 다섯 · 창 제목 꼴 한 줄 · 무시 규칙 여러 줄 상자 둘(한글 입력 됨) · 기본값 / 취소 / 완료.
+켜기 단추 여섯 · 창 제목 꼴 한 줄 · 타이틀 크기 한 칸 · 무시 규칙 여러 줄 상자 둘(한글 입력 됨) · 기본값 / 취소 / 완료.
 설정 파일이 깨졌으면 기본값으로 돌고 파일은 건드리지 않는다(로그에 경고 한 줄).
 
 ## 빌드

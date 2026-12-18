@@ -32,6 +32,8 @@ public final class QuConfigScreen extends Screen {
 	private boolean hideWarning;
 	private boolean titleEnabled;
 	private boolean hideHelp;
+	private boolean hudTitleEnabled;
+	private String hudTitleScale;
 	private String titleFormat;
 	private String resourceIgnore;
 	private String shaderIgnore;
@@ -48,6 +50,8 @@ public final class QuConfigScreen extends Screen {
 		hideWarning = c.dialog.hideWarning;
 		titleEnabled = c.windowTitle.enabled;
 		hideHelp = c.debug.hideHelp;
+		hudTitleEnabled = c.hudTitle.enabled;
+		hudTitleScale = Integer.toString(c.hudTitle.scale);
 		titleFormat = c.windowTitle.format;
 		resourceIgnore = String.join("\n", c.resourcePacks.ignore);
 		shaderIgnore = String.join("\n", c.shaderPacks.ignore);
@@ -79,6 +83,15 @@ public final class QuConfigScreen extends Screen {
 		addRenderableWidget(format);
 		y += ROW + 2;
 		addRenderableWidget(hint(right, y, col, Component.translatable("quadautils.config.title_hint")));
+		y += 12;
+		addRenderableWidget(toggle(left, y, col, "hud_title", hudTitleEnabled, v -> hudTitleEnabled = v));
+		EditBox scale = new EditBox(font, right, y, col, ROW, Component.translatable("quadautils.config.hud_title_scale"));
+		scale.setMaxLength(3);
+		scale.setValue(hudTitleScale);
+		scale.setResponder(s -> hudTitleScale = s);
+		addRenderableWidget(scale);
+		y += ROW + 2;
+		addRenderableWidget(hint(right, y, col, Component.translatable("quadautils.config.hud_title_hint")));
 		y += 12;
 
 		addRenderableWidget(label(left, y, col, Component.translatable("quadautils.config.resource_ignore")));
@@ -133,6 +146,8 @@ public final class QuConfigScreen extends Screen {
 		c.windowTitle.enabled = titleEnabled;
 		c.windowTitle.format = titleFormat;
 		c.debug.hideHelp = hideHelp;
+		c.hudTitle.enabled = hudTitleEnabled;
+		c.hudTitle.scale = parseScale(hudTitleScale, c.hudTitle.scale);
 		try {
 			c.save(QuadaUtils.configFile());
 		} catch (IOException e) {
@@ -141,6 +156,15 @@ public final class QuConfigScreen extends Screen {
 		QuadaUtils.apply(c);
 		// 창 제목은 그 자리에서 · 팩 목록은 다음에 팩 화면을 열 때(바닐라 · Iris 가 그때 다시 찾는다)
 		this.minecraft.updateTitle();
+	}
+
+	/** 빈 칸 · 숫자 아님은 기본값 · 범위 밖은 끝값으로. */
+	static int parseScale(String text, int fallback) {
+		try {
+			return Math.clamp(Integer.parseInt(text.strip()), QuConfig.HudTitle.MIN, QuConfig.HudTitle.MAX);
+		} catch (NumberFormatException e) {
+			return fallback;
+		}
 	}
 
 	/** 빈 줄만 버린다 — 주석 줄({@code #})은 🙋 가 쓴 그대로 남긴다. */

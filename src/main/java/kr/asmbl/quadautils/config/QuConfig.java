@@ -32,6 +32,7 @@ public final class QuConfig {
 	public Dialog dialog = new Dialog();
 	public WindowTitle windowTitle = new WindowTitle();
 	public Debug debug = new Debug();
+	public HudTitle hudTitle = new HudTitle();
 
 	public static final class Packs {
 		public boolean nested = true;
@@ -65,6 +66,20 @@ public final class QuConfig {
 
 	public static final class Debug {
 		public boolean hideHelp = true;
+	}
+
+	/** 화면 타이틀 · 부제 크기 — 한 배율로 함께(퍼센트 · 100 = 바닐라). */
+	public static final class HudTitle {
+		public static final int MIN = 10;
+		public static final int MAX = 200;
+
+		public boolean enabled = true;
+		public int scale = 50;
+
+		/** 바닐라 배율(타이틀 4 · 부제 2)에 곱할 값 — 꺼져 있으면 1. */
+		public float factor() {
+			return enabled ? Math.clamp(scale, MIN, MAX) / 100f : 1f;
+		}
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
@@ -108,6 +123,7 @@ public final class QuConfig {
 		if (windowTitle == null) windowTitle = d.windowTitle;
 		if (windowTitle.format == null) windowTitle.format = DEFAULT_TITLE;
 		if (debug == null) debug = d.debug;
+		if (hudTitle == null) hudTitle = d.hudTitle;
 		return this;
 	}
 
