@@ -6,7 +6,7 @@ Minecraft 26.4 클라 전용 Fabric 모드 QuadaUtils(mod id `quadautils`) — �
 - 빌드: `JAVA_HOME="C:/Program Files/Java/jdk-25.0.4.1+1" ./gradlew build` → `build/libs/quadautils-<판>+26.4.jar` · 단위 시험(JUnit)이 같이 돈다
 - 판: `gradle.properties` `mod_version` — jar 코드가 바뀌면 올린다
 - 올리기: 하네스 `repos.py publish quadautils` 로만 · 배포: 하네스 `deploy_264.py`(본계 · 부계 프로필)
-- README: 영어판 아래 `# 한국어` 절 · 한글 원본은 하네스 `projects/mc_repositories/readme_ko/MCmod_QuadaUtils.md`
+- README: 영어 겉장 · 자세한 것은 위키(원본 하네스 `projects/mc_repositories/wiki/MCmod_QuadaUtils/` → `repos.py wiki quadautils`)
 
 ## 규칙
 
