@@ -62,6 +62,14 @@ public final class ProfileStore {
 		return true;
 	}
 
+	/** 뿌리 바로 아래(팀 폴더 밖) 프로필 파일이 하나라도 있나. */
+	public boolean hasLocalProfiles() throws IOException {
+		if (!Files.isDirectory(root)) return false;
+		try (var s = Files.list(root)) {
+			return s.anyMatch(p -> Files.isRegularFile(p) && p.getFileName().toString().endsWith(EXT));
+		}
+	}
+
 	/** 뿌리 아래 모든 프로필 — {@code .git} 은 건너뛴다 · 이름 가나다(대소문자 무시). */
 	public List<Entry> list(Consumer<String> warn) {
 		List<Entry> out = new ArrayList<>();

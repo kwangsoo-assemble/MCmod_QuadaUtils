@@ -109,6 +109,35 @@ class ControlsTest {
 		assertTrue(Files.exists(kbp.resolve("기본 키설정.kbp")), "옛 파일은 그대로");
 	}
 
+	@Test
+	void legacyImportAfterTeamClone(@TempDir Path dir) throws IOException {
+		Path kbp = dir.resolve("keybindprofiles");
+		Files.createDirectories(kbp);
+		Files.writeString(kbp.resolve("내 키.kbp"), "{\"name\":\"내 키\",\"keybindings\":{\"key.jump\":\"key.keyboard.space\"}}", StandardCharsets.UTF_8);
+		Path root = dir.resolve("control_profiles");
+		Files.createDirectories(root.resolve(ProfileStore.TEAM_DIR));
+		Files.writeString(root.resolve(ProfileStore.TEAM_DIR).resolve("기본 키설정.json"), "{\"format\":1,\"options\":{},\"keys\":{}}", StandardCharsets.UTF_8);
+		ProfileStore s = new ProfileStore(root);
+		kr.asmbl.quadautils.migrate.LegacyImport.run(dir, s, dir.resolve("kf.json"), m -> { }, QUIET);
+		assertTrue(Files.exists(root.resolve("내 키.json")), "클론이 먼저 폴더를 만들어도 들인다");
+		Files.delete(root.resolve("내 키.json"));
+		kr.asmbl.quadautils.migrate.LegacyImport.run(dir, s, dir.resolve("kf.json"), m -> { }, QUIET);
+		assertFalse(Files.exists(root.resolve("내 키.json")), "지운 프로필은 되살아나지 않는다");
+	}
+
+	@Test
+	void legacyImportSkipsWhenLocalProfilesExist(@TempDir Path dir) throws IOException {
+		Path kbp = dir.resolve("keybindprofiles");
+		Files.createDirectories(kbp);
+		Files.writeString(kbp.resolve("새.kbp"), "{\"name\":\"새\",\"keybindings\":{}}", StandardCharsets.UTF_8);
+		Path root = dir.resolve("control_profiles");
+		Files.createDirectories(root);
+		Files.writeString(root.resolve("있던 것.json"), "{\"format\":1,\"options\":{},\"keys\":{}}", StandardCharsets.UTF_8);
+		kr.asmbl.quadautils.migrate.LegacyImport.run(dir, new ProfileStore(root), dir.resolve("kf.json"), m -> { }, QUIET);
+		assertFalse(Files.exists(root.resolve("새.json")), "0.2.0 이 이미 들인 PC 는 다시 안 들인다");
+		assertTrue(Files.exists(root.resolve(kr.asmbl.quadautils.migrate.LegacyImport.KBP_MARK)));
+	}
+
 	// ---- 키 필터 설정
 
 	@Test

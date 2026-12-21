@@ -7,7 +7,7 @@ This mod was written with an AI coding tool (Claude Code) and is checked by the 
 
 | Item | Value |
 |---|---|
-| Version | `0.2.0` |
+| Version | `0.2.1` |
 | Target | Minecraft 26.4.1, Fabric, client only |
 | Requires | Fabric Loader 0.20.1+ (no Fabric API needed) |
 | Java | 25 |
