@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import kr.asmbl.quadautils.QuadaUtils;
+import kr.asmbl.quadautils.keyfilter.gui.KeyFilterScreen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
@@ -33,6 +34,8 @@ public final class QuConfigScreen extends Screen {
 	private boolean titleEnabled;
 	private boolean hideHelp;
 	private boolean hudTitleEnabled;
+	private boolean controlProfiles;
+	private boolean keyFilter;
 	private String hudTitleScale;
 	private String titleFormat;
 	private String resourceIgnore;
@@ -51,6 +54,8 @@ public final class QuConfigScreen extends Screen {
 		titleEnabled = c.windowTitle.enabled;
 		hideHelp = c.debug.hideHelp;
 		hudTitleEnabled = c.hudTitle.enabled;
+		controlProfiles = c.controlProfiles.enabled;
+		keyFilter = c.keyFilter.enabled;
 		hudTitleScale = Integer.toString(c.hudTitle.scale);
 		titleFormat = c.windowTitle.format;
 		resourceIgnore = String.join("\n", c.resourcePacks.ignore);
@@ -93,11 +98,15 @@ public final class QuConfigScreen extends Screen {
 		y += ROW + 2;
 		addRenderableWidget(hint(right, y, col, Component.translatable("quadautils.config.hud_title_hint")));
 		y += 12;
+		addRenderableWidget(toggle(left, y, col, "control_profiles", controlProfiles, v -> controlProfiles = v));
+		addRenderableWidget(toggle(right, y, col, "key_filter", keyFilter, v -> keyFilter = v));
+		y += ROW + GAP;
 
 		addRenderableWidget(label(left, y, col, Component.translatable("quadautils.config.resource_ignore")));
 		addRenderableWidget(label(right, y, col, Component.translatable("quadautils.config.shader_ignore")));
 		y += 12;
-		int boxH = Math.max(36, this.height - y - (ROW + 2 * GAP + 12));
+		// ⚠ 1280x720 · GUI 3 (높이 240) 에서 바닥 버튼이 화면 안에 들게 — 가장 작게 28
+		int boxH = Math.max(28, this.height - y - (ROW + 2 * GAP + 12));
 		MultiLineEditBox rp = MultiLineEditBox.builder().setX(left).setY(y)
 				.build(font, col, boxH, Component.translatable("quadautils.config.resource_ignore"));
 		rp.setValue(resourceIgnore);
@@ -112,16 +121,18 @@ public final class QuConfigScreen extends Screen {
 		addRenderableWidget(hint(left, y, w, Component.translatable("quadautils.config.ignore_hint")));
 		y += 10 + GAP;
 
-		int b = (w - 2 * GAP) / 3;
+		int b = (w - 3 * GAP) / 4;
+		addRenderableWidget(Button.builder(Component.translatable("quadautils.config.key_filter_screen"), btn ->
+				this.minecraft.gui.setScreen(new KeyFilterScreen(this))).bounds(left, y, b, ROW).build());
 		addRenderableWidget(Button.builder(Component.translatable("quadautils.config.defaults"), btn -> {
 			load(new QuConfig());
 			rebuildWidgets();
-		}).bounds(left, y, b, ROW).build());
-		addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), btn -> back()).bounds(left + b + GAP, y, b, ROW).build());
+		}).bounds(left + b + GAP, y, b, ROW).build());
+		addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), btn -> back()).bounds(left + 2 * (b + GAP), y, b, ROW).build());
 		addRenderableWidget(Button.builder(Component.translatable("gui.done"), btn -> {
 			save();
 			back();
-		}).bounds(left + 2 * (b + GAP), y, b, ROW).build());
+		}).bounds(left + 3 * (b + GAP), y, b, ROW).build());
 	}
 
 	private CycleButton<Boolean> toggle(int x, int y, int w, String key, boolean value, java.util.function.Consumer<Boolean> set) {
@@ -148,6 +159,8 @@ public final class QuConfigScreen extends Screen {
 		c.debug.hideHelp = hideHelp;
 		c.hudTitle.enabled = hudTitleEnabled;
 		c.hudTitle.scale = parseScale(hudTitleScale, c.hudTitle.scale);
+		c.controlProfiles.enabled = controlProfiles;
+		c.keyFilter.enabled = keyFilter;
 		try {
 			c.save(QuadaUtils.configFile());
 		} catch (IOException e) {

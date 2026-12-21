@@ -7,7 +7,7 @@ This mod was written with an AI coding tool (Claude Code) and is checked by the 
 
 | Item | Value |
 |---|---|
-| Version | `0.1.3` |
+| Version | `0.2.0` |
 | Target | Minecraft 26.4.1, Fabric, client only |
 | Requires | Fabric Loader 0.20.1+ (no Fabric API needed) |
 | Java | 25 |
@@ -27,6 +27,8 @@ Turned off, the game behaves like vanilla.
 - Sets the window title to any text.
 - Hides the Help group on the F3 debug screen.
 - Scales the on-screen title and subtitle.
+- Saves and loads control profiles from the Controls screen.
+- Hides, orders and locks keys on the Key Binds screen.
 
 ## More
 
@@ -35,6 +37,7 @@ The [wiki](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki) has the d
 - [Nested packs](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Nested-Packs): resource and shader packs in sub-folders
 - [Ignore rules](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Ignore-Rules)
 - [Screen tweaks](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Screen-Tweaks): dialog icon, window title, F3 Help and title size
+- [Controls](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Controls): control profiles and the key filter
 - [Settings](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Settings)
 - [Building](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Building)
 - [Credits](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Credits)

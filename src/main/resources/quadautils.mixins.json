@@ -10,7 +10,10 @@
 		"DialogScreenMixin",
 		"MinecraftTitleMixin",
 		"PackEntryMixin",
-		"PackRepositoryMixin"
+		"PackRepositoryMixin",
+		"ControlsFooterMixin",
+		"KeyBindsListMixin",
+		"KeyBindsListEntryMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

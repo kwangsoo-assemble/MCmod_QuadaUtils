@@ -6,7 +6,11 @@
 package kr.asmbl.quadautils;
 
 import java.nio.file.Path;
+import java.io.IOException;
 import kr.asmbl.quadautils.config.QuConfig;
+import kr.asmbl.quadautils.controls.ProfileStore;
+import kr.asmbl.quadautils.keyfilter.KeyFilterConfig;
+import kr.asmbl.quadautils.migrate.LegacyImport;
 import kr.asmbl.quadautils.scan.IgnoreRules;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -24,12 +28,49 @@ public final class QuadaUtils implements ClientModInitializer {
 	private static volatile QuConfig config;
 	private static volatile IgnoreRules resourceRules;
 	private static volatile IgnoreRules shaderRules;
+	private static volatile KeyFilterConfig keyFilter;
 
 	@Override
 	public void onInitializeClient() {
 		QuConfig c = config();
 		LOGGER.info("QuadaUtils 켜짐: 리소스팩 하위 폴더 {}, 셰이더팩 하위 폴더 {}, 다이얼로그 경고 끄기 {}, 창 제목 {}, F3 Help 숨김 {}",
 				c.resourcePacks.nested, c.shaderPacks.nested, c.dialog.hideWarning, c.windowTitle.enabled, c.debug.hideHelp);
+		LegacyImport.run(FabricLoader.getInstance().getConfigDir(), profiles(), keyFilterFile(), LOGGER::info, LOGGER::warn);
+	}
+
+	/** 이 모드의 파일 자리 {@code config/quadautils/}. */
+	public static Path dataDir() {
+		return FabricLoader.getInstance().getConfigDir().resolve(MOD_ID);
+	}
+
+	public static ProfileStore profiles() {
+		return new ProfileStore(dataDir().resolve("control_profiles"));
+	}
+
+	public static Path keyFilterFile() {
+		return dataDir().resolve("keyfilter.json");
+	}
+
+	/** 키 필터 설정 — 처음 쓸 때 읽는다(키 지정 화면을 열 때마다 읽지 않는다). */
+	public static KeyFilterConfig keyFilter() {
+		KeyFilterConfig k = keyFilter;
+		if (k == null) {
+			synchronized (QuadaUtils.class) {
+				k = keyFilter;
+				if (k == null) keyFilter = k = KeyFilterConfig.load(keyFilterFile(), LOGGER::warn);
+			}
+		}
+		return k;
+	}
+
+	/** 키 필터 화면이 닫힐 때 한 번. */
+	public static synchronized void saveKeyFilter(KeyFilterConfig k) {
+		keyFilter = k;
+		try {
+			k.save(keyFilterFile());
+		} catch (IOException e) {
+			LOGGER.warn("키 필터 설정을 저장하지 못했다. 이번 실행에만 쓴다", e);
+		}
 	}
 
 	public static Path configFile() {

@@ -33,6 +33,10 @@ public final class QuConfig {
 	public WindowTitle windowTitle = new WindowTitle();
 	public Debug debug = new Debug();
 	public HudTitle hudTitle = new HudTitle();
+	/** 조작 화면의 «프로필…» 버튼과 프로필 화면. */
+	public Toggle controlProfiles = new Toggle();
+	/** 키 지정 화면의 숨김 · 잠금 · 순서 · 충돌 표시 끄기(설정은 config/quadautils/keyfilter.json). */
+	public Toggle keyFilter = new Toggle();
 
 	public static final class Packs {
 		public boolean nested = true;
@@ -62,6 +66,10 @@ public final class QuConfig {
 	public static final class WindowTitle {
 		public boolean enabled = true;
 		public String format = DEFAULT_TITLE;
+	}
+
+	public static final class Toggle {
+		public boolean enabled = true;
 	}
 
 	public static final class Debug {
@@ -124,6 +132,8 @@ public final class QuConfig {
 		if (windowTitle.format == null) windowTitle.format = DEFAULT_TITLE;
 		if (debug == null) debug = d.debug;
 		if (hudTitle == null) hudTitle = d.hudTitle;
+		if (controlProfiles == null) controlProfiles = d.controlProfiles;
+		if (keyFilter == null) keyFilter = d.keyFilter;
 		return this;
 	}
 

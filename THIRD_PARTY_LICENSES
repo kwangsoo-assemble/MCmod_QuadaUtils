@@ -46,6 +46,22 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
+KeyBindProfiles - https://github.com/imsawiq/KeyBindProfiles
+Author: sawiq_ · License: MIT
+Used in: src/main/java/kr/asmbl/quadautils/controls/
+Idea only (control profiles saved as files, loaded from the Controls screen);
+no code was copied.
+================================================================================
+
+================================================================================
+Key Filter - https://github.com/erudites-dev/key-filter
+Author: erudites-dev · License: LGPL-3.0-only
+Used in: src/main/java/kr/asmbl/quadautils/keyfilter/
+Idea only (hide, order and lock keys on the Key Binds screen); no code was
+copied, so no LGPL-covered file is part of this mod.
+================================================================================
+
+================================================================================
 Custom Window Title — https://github.com/chylex/Minecraft-Window-Title
 Author: chylex · License: Unlicense (public domain)
 Used in: src/main/java/kr/asmbl/quadautils/mixin/MinecraftTitleMixin.java
