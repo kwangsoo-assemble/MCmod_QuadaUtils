@@ -13,9 +13,12 @@ import java.util.List;
  * 화면 그림에서 잰 거리를 더한다(Axiom 6.2.1 · 2026-12-22). 기준점이 안 맞으면 아무것도 그리지 않는다.
  */
 public final class MenuLayout {
-	/** 버튼 열 위 → 아래의 키 이름 · null = Axiom 에 그 키가 없다(첫째 = 팬텀). */
+	/** Axiom 에 없어 이 모드가 더한 키({@link PhantomKey}). */
+	public static final String PHANTOM_KEY = "key.quadautils.axiom_phantom";
+
+	/** 버튼 열 위 → 아래의 키 이름. */
 	public static final String[] KEYS = {
-			null,
+			PHANTOM_KEY,
 			"axiom.keybind.toggle_no_clip_cap",
 			"axiom.keybind.toggle_angel_placement_cap",
 			"axiom.keybind.toggle_fast_place_cap",

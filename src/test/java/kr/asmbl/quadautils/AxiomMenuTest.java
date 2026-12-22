@@ -30,7 +30,7 @@ class AxiomMenuTest {
 		assertEquals(122, MenuLayout.iconY(a, 0, 12));
 		assertEquals(122 + 9 * 22, MenuLayout.iconY(a, 9, 12));
 		assertEquals(10, MenuLayout.KEYS.length);
-		assertNull(MenuLayout.KEYS[0], "팬텀은 Axiom 에 키가 없다");
+		assertEquals(MenuLayout.PHANTOM_KEY, MenuLayout.KEYS[0]);
 		assertEquals("axiom.keybind.toggle_no_clip_cap", MenuLayout.KEYS[1]);
 	}
 

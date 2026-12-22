@@ -14,7 +14,9 @@
 		"ControlsFooterMixin",
 		"KeyBindsListMixin",
 		"KeyBindsListEntryMixin",
-		"ScreenAxiomKeysMixin"
+		"ScreenAxiomKeysMixin",
+		"OptionsPhantomKeyMixin",
+		"MinecraftPhantomKeyMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -37,6 +37,7 @@ public final class QuConfigScreen extends Screen {
 	private boolean controlProfiles;
 	private boolean keyFilter;
 	private boolean axiomKeys;
+	private boolean axiomPhantomKey;
 	private String hudTitleScale;
 	private String titleFormat;
 	private String resourceIgnore;
@@ -58,6 +59,7 @@ public final class QuConfigScreen extends Screen {
 		controlProfiles = c.controlProfiles.enabled;
 		keyFilter = c.keyFilter.enabled;
 		axiomKeys = c.axiomKeys.enabled;
+		axiomPhantomKey = c.axiomPhantomKey.enabled;
 		hudTitleScale = Integer.toString(c.hudTitle.scale);
 		titleFormat = c.windowTitle.format;
 		resourceIgnore = String.join("\n", c.resourcePacks.ignore);
@@ -70,17 +72,22 @@ public final class QuConfigScreen extends Screen {
 		int left = (this.width - w) / 2;
 		int col = (w - GAP) / 2;
 		int right = left + col + GAP;
+		int third = (w - 2 * GAP) / 3;
+		int mid = left + third + GAP;
+		int last = mid + third + GAP;
 		int y = 6;
 
 		Component head = this.title;
 		addRenderableWidget(new StringWidget((this.width - font.width(head)) / 2, y, font.width(head), 10, head, font));
 		y += 14;
 
-		addRenderableWidget(toggle(left, y, col, "resource_nested", resourceNested, v -> resourceNested = v));
-		addRenderableWidget(toggle(right, y, col, "shader_nested", shaderNested, v -> shaderNested = v));
+		addRenderableWidget(toggle(left, y, third, "resource_nested", resourceNested, v -> resourceNested = v));
+		addRenderableWidget(toggle(mid, y, third, "shader_nested", shaderNested, v -> shaderNested = v));
+		addRenderableWidget(toggle(last, y, third, "hide_warning", hideWarning, v -> hideWarning = v));
 		y += ROW + GAP;
-		addRenderableWidget(toggle(left, y, col, "hide_warning", hideWarning, v -> hideWarning = v));
-		addRenderableWidget(toggle(right, y, col, "hide_help", hideHelp, v -> hideHelp = v));
+		addRenderableWidget(toggle(left, y, third, "hide_help", hideHelp, v -> hideHelp = v));
+		addRenderableWidget(toggle(mid, y, third, "control_profiles", controlProfiles, v -> controlProfiles = v));
+		addRenderableWidget(toggle(last, y, third, "key_filter", keyFilter, v -> keyFilter = v));
 		y += ROW + GAP;
 		addRenderableWidget(toggle(left, y, col, "window_title", titleEnabled, v -> titleEnabled = v));
 		EditBox format = new EditBox(font, right, y, col, ROW, Component.translatable("quadautils.config.title_format"));
@@ -100,10 +107,8 @@ public final class QuConfigScreen extends Screen {
 		y += ROW + 2;
 		addRenderableWidget(hint(right, y, col, Component.translatable("quadautils.config.hud_title_hint")));
 		y += 12;
-		int third = (w - 2 * GAP) / 3;
-		addRenderableWidget(toggle(left, y, third, "control_profiles", controlProfiles, v -> controlProfiles = v));
-		addRenderableWidget(toggle(left + third + GAP, y, third, "key_filter", keyFilter, v -> keyFilter = v));
-		addRenderableWidget(toggle(left + 2 * (third + GAP), y, third, "axiom_keys", axiomKeys, v -> axiomKeys = v));
+		addRenderableWidget(toggle(left, y, col, "axiom_keys", axiomKeys, v -> axiomKeys = v));
+		addRenderableWidget(toggle(right, y, col, "axiom_phantom_key", axiomPhantomKey, v -> axiomPhantomKey = v));
 		y += ROW + GAP;
 
 		addRenderableWidget(label(left, y, col, Component.translatable("quadautils.config.resource_ignore")));
@@ -166,6 +171,7 @@ public final class QuConfigScreen extends Screen {
 		c.controlProfiles.enabled = controlProfiles;
 		c.keyFilter.enabled = keyFilter;
 		c.axiomKeys.enabled = axiomKeys;
+		c.axiomPhantomKey.enabled = axiomPhantomKey;
 		try {
 			c.save(QuadaUtils.configFile());
 		} catch (IOException e) {

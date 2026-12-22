@@ -7,11 +7,11 @@ This mod was written with an AI coding tool (Claude Code) and is checked by the 
 
 | Item | Value |
 |---|---|
-| Version | `0.3.0` |
+| Version | `0.4.0` |
 | Target | Minecraft 26.4.1, Fabric, client only |
 | Requires | Fabric Loader 0.20.1+ (no Fabric API needed) |
 | Java | 25 |
-| Works with | Iris (nested shader packs), Mod Menu (settings screen), Axiom (key images in its menu) |
+| Works with | Iris (nested shader packs), Mod Menu (settings screen), Axiom (key images in its menu, Phantom key) |
 | Settings | `config/quadautils.json`, or Mod Menu → QuadaUtils |
 
 Downloads are on the [Releases](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/releases) page.
@@ -30,6 +30,7 @@ Turned off, the game behaves like vanilla.
 - Saves and loads control profiles from the Controls screen.
 - Hides, orders and locks keys on the Key Binds screen.
 - Shows the bound key next to each toggle in the Axiom context menu.
+- Adds a Toggle Phantom key to the Axiom key category.
 
 ## More
 
@@ -37,7 +38,7 @@ The [wiki](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki) has the d
 
 - [Nested packs](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Nested-Packs): resource and shader packs in sub-folders
 - [Ignore rules](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Ignore-Rules)
-- [Screen tweaks](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Screen-Tweaks): dialog icon, window title, F3 Help, title size and Axiom menu keys
+- [Screen tweaks](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Screen-Tweaks): dialog icon, window title, F3 Help, title size, Axiom menu keys and the Phantom key
 - [Controls](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Controls): control profiles and the key filter
 - [Settings](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Settings)
 - [Building](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Building)

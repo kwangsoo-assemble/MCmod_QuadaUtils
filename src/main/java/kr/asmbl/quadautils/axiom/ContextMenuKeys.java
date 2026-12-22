@@ -40,7 +40,7 @@ public final class ContextMenuKeys {
 			if (row < 0) continue;
 			KbmKeys.Glyph glyph = KbmKeys.find(k.saveString());
 			if (glyph == null) continue;
-			Identifier png = Identifier.fromNamespaceAndPath("global", "textures/icon/kbm/" + glyph.name() + ".png");
+			Identifier png = Identifier.fromNamespaceAndPath("global", "textures/icon/kbm/" + glyph.name() + (row == 0 && PhantomKey.isOn() ? "_highlight" : "") + ".png");
 			if (mc.getResourceManager().getResource(png).isEmpty()) continue;
 			g.blit(GuiPipeline.TEXTURED, png, MenuLayout.iconX(anchor, glyph.width()), MenuLayout.iconY(anchor, row, KbmKeys.HEIGHT),
 					0f, 0f, glyph.width(), KbmKeys.HEIGHT, glyph.width(), KbmKeys.HEIGHT);

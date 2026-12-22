@@ -39,6 +39,8 @@ public final class QuConfig {
 	public Toggle keyFilter = new Toggle();
 	/** Axiom 컨텍스트 메뉴의 기능 버튼 옆 키 그림. */
 	public Toggle axiomKeys = new Toggle();
+	/** Axiom 기능 키 분류에 팬텀 켜기/끄기 키(키 목록에서 빠지는 것은 다시 켠 뒤). */
+	public Toggle axiomPhantomKey = new Toggle();
 
 	public static final class Packs {
 		public boolean nested = true;
@@ -137,6 +139,7 @@ public final class QuConfig {
 		if (controlProfiles == null) controlProfiles = d.controlProfiles;
 		if (keyFilter == null) keyFilter = d.keyFilter;
 		if (axiomKeys == null) axiomKeys = d.axiomKeys;
+		if (axiomPhantomKey == null) axiomPhantomKey = d.axiomPhantomKey;
 		return this;
 	}
 
