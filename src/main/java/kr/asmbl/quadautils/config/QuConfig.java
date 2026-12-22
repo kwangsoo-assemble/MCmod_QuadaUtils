@@ -37,6 +37,8 @@ public final class QuConfig {
 	public Toggle controlProfiles = new Toggle();
 	/** 키 지정 화면의 숨김 · 잠금 · 순서 · 충돌 표시 끄기(설정은 config/quadautils/keyfilter.json). */
 	public Toggle keyFilter = new Toggle();
+	/** Axiom 컨텍스트 메뉴의 기능 버튼 옆 키 그림. */
+	public Toggle axiomKeys = new Toggle();
 
 	public static final class Packs {
 		public boolean nested = true;
@@ -134,6 +136,7 @@ public final class QuConfig {
 		if (hudTitle == null) hudTitle = d.hudTitle;
 		if (controlProfiles == null) controlProfiles = d.controlProfiles;
 		if (keyFilter == null) keyFilter = d.keyFilter;
+		if (axiomKeys == null) axiomKeys = d.axiomKeys;
 		return this;
 	}
 

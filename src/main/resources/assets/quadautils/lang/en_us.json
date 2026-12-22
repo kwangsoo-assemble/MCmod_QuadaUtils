@@ -16,6 +16,7 @@
 	"quadautils.config.defaults": "Defaults",
 	"quadautils.config.control_profiles": "Control profiles button",
 	"quadautils.config.key_filter": "Key filter",
+	"quadautils.config.axiom_keys": "Axiom menu keys",
 	"quadautils.config.key_filter_screen": "Key filter...",
 	"quadautils.controls.button": "Profiles...",
 	"quadautils.controls.title": "Control Profiles",

@@ -36,6 +36,7 @@ public final class QuConfigScreen extends Screen {
 	private boolean hudTitleEnabled;
 	private boolean controlProfiles;
 	private boolean keyFilter;
+	private boolean axiomKeys;
 	private String hudTitleScale;
 	private String titleFormat;
 	private String resourceIgnore;
@@ -56,6 +57,7 @@ public final class QuConfigScreen extends Screen {
 		hudTitleEnabled = c.hudTitle.enabled;
 		controlProfiles = c.controlProfiles.enabled;
 		keyFilter = c.keyFilter.enabled;
+		axiomKeys = c.axiomKeys.enabled;
 		hudTitleScale = Integer.toString(c.hudTitle.scale);
 		titleFormat = c.windowTitle.format;
 		resourceIgnore = String.join("\n", c.resourcePacks.ignore);
@@ -98,8 +100,10 @@ public final class QuConfigScreen extends Screen {
 		y += ROW + 2;
 		addRenderableWidget(hint(right, y, col, Component.translatable("quadautils.config.hud_title_hint")));
 		y += 12;
-		addRenderableWidget(toggle(left, y, col, "control_profiles", controlProfiles, v -> controlProfiles = v));
-		addRenderableWidget(toggle(right, y, col, "key_filter", keyFilter, v -> keyFilter = v));
+		int third = (w - 2 * GAP) / 3;
+		addRenderableWidget(toggle(left, y, third, "control_profiles", controlProfiles, v -> controlProfiles = v));
+		addRenderableWidget(toggle(left + third + GAP, y, third, "key_filter", keyFilter, v -> keyFilter = v));
+		addRenderableWidget(toggle(left + 2 * (third + GAP), y, third, "axiom_keys", axiomKeys, v -> axiomKeys = v));
 		y += ROW + GAP;
 
 		addRenderableWidget(label(left, y, col, Component.translatable("quadautils.config.resource_ignore")));
@@ -161,6 +165,7 @@ public final class QuConfigScreen extends Screen {
 		c.hudTitle.scale = parseScale(hudTitleScale, c.hudTitle.scale);
 		c.controlProfiles.enabled = controlProfiles;
 		c.keyFilter.enabled = keyFilter;
+		c.axiomKeys.enabled = axiomKeys;
 		try {
 			c.save(QuadaUtils.configFile());
 		} catch (IOException e) {

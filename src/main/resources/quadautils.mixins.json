@@ -13,7 +13,8 @@
 		"PackRepositoryMixin",
 		"ControlsFooterMixin",
 		"KeyBindsListMixin",
-		"KeyBindsListEntryMixin"
+		"KeyBindsListEntryMixin",
+		"ScreenAxiomKeysMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

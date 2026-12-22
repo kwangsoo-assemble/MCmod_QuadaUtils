@@ -16,6 +16,7 @@
 	"quadautils.config.defaults": "기본값",
 	"quadautils.config.control_profiles": "조작 프로필 버튼",
 	"quadautils.config.key_filter": "키 필터",
+	"quadautils.config.axiom_keys": "Axiom 메뉴 키 그림",
 	"quadautils.config.key_filter_screen": "키 필터...",
 	"quadautils.controls.button": "프로필...",
 	"quadautils.controls.title": "조작 프로필",
