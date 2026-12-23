@@ -46,6 +46,7 @@ public final class QuConfigScreen extends Screen {
 	private boolean resourceNested;
 	private boolean shaderNested;
 	private boolean hideWarning;
+	private boolean keepScroll;
 	private boolean titleEnabled;
 	private boolean hideHelp;
 	private boolean hudTitleEnabled;
@@ -68,6 +69,7 @@ public final class QuConfigScreen extends Screen {
 		resourceNested = c.resourcePacks.nested;
 		shaderNested = c.shaderPacks.nested;
 		hideWarning = c.dialog.hideWarning;
+		keepScroll = c.dialog.keepScroll;
 		titleEnabled = c.windowTitle.enabled;
 		hideHelp = c.debug.hideHelp;
 		hudTitleEnabled = c.hudTitle.enabled;
@@ -135,6 +137,8 @@ public final class QuConfigScreen extends Screen {
 		int y = TOP;
 		p.add(toggle(left, y, col, "hide_warning", hideWarning, v -> hideWarning = v));
 		p.add(toggle(right, y, col, "hide_help", hideHelp, v -> hideHelp = v));
+		y += ROW + GAP;
+		p.add(toggle(left, y, col, "keep_scroll", keepScroll, v -> keepScroll = v));
 		y += ROW + 2 * GAP;
 		p.add(toggle(left, y, col, "window_title", titleEnabled, v -> titleEnabled = v));
 		p.add(field(right, y, col, 256, "title_format", titleFormat, s -> titleFormat = s));
@@ -230,6 +234,7 @@ public final class QuConfigScreen extends Screen {
 		c.shaderPacks.nested = shaderNested;
 		c.shaderPacks.ignore = lines(shaderIgnore);
 		c.dialog.hideWarning = hideWarning;
+		c.dialog.keepScroll = keepScroll;
 		c.windowTitle.enabled = titleEnabled;
 		c.windowTitle.format = titleFormat;
 		c.debug.hideHelp = hideHelp;

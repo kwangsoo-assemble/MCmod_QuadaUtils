@@ -3,6 +3,7 @@
 	"quadautils.config.resource_nested": "리소스팩 하위 폴더",
 	"quadautils.config.shader_nested": "셰이더팩 하위 폴더",
 	"quadautils.config.hide_warning": "다이얼로그 경고 끄기",
+	"quadautils.config.keep_scroll": "다이얼로그 스크롤 유지",
 	"quadautils.config.hide_help": "F3 Help 숨기기",
 	"quadautils.config.window_title": "창 제목 바꾸기",
 	"quadautils.config.title_format": "창 제목 꼴",

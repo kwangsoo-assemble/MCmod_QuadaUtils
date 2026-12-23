@@ -24,6 +24,7 @@ Turned off, the game behaves like vanilla.
 - Shader packs in sub-folders show up in the Iris shader list.
 - Path ignore rules, written like gitignore, skip folders when looking for nested packs.
 - Hides the warning icon next to the title of vanilla dialogs.
+- Keeps the scroll position of vanilla dialogs when they are shown again.
 - Sets the window title to any text.
 - Hides the Help group on the F3 debug screen.
 - Scales the on-screen title and subtitle.
@@ -38,7 +39,7 @@ The [wiki](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki) has the d
 
 - [Nested packs](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Nested-Packs): resource and shader packs in sub-folders
 - [Ignore rules](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Ignore-Rules)
-- [Screen tweaks](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Screen-Tweaks): dialog icon, window title, F3 Help, title size, Axiom menu keys and the Phantom key
+- [Screen tweaks](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Screen-Tweaks): dialog icon and scroll, window title, F3 Help, title size, Axiom menu keys and the Phantom key
 - [Controls](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Controls): control profiles and the key filter
 - [Settings](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Settings)
 - [Building](https://github.com/kwangsoo-assemble/MCmod_QuadaUtils/wiki/Building)

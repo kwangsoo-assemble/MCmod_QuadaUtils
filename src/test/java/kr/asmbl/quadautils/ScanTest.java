@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import kr.asmbl.quadautils.config.QuConfig;
+import kr.asmbl.quadautils.dialog.ScrollMemory;
 import kr.asmbl.quadautils.scan.IgnoreRules;
 import kr.asmbl.quadautils.scan.NestedPackFinder;
 import kr.asmbl.quadautils.scan.PackPath;
@@ -176,8 +177,23 @@ class ScanTest {
 		assertTrue(partial.windowTitle.enabled);
 		assertTrue(partial.resourcePacks.nested, "없던 칸은 기본값");
 		assertTrue(partial.hudTitle.enabled, "옛 파일에 없던 타이틀 칸은 기본값");
+		assertTrue(partial.dialog.keepScroll, "옛 파일에 없던 스크롤 칸은 기본값");
 		assertEquals(50, partial.hudTitle.scale);
 		assertEquals(0.5f, partial.hudTitle.factor());
+	}
+
+	@Test
+	void scrollMemory() {
+		ScrollMemory m = new ScrollMemory();
+		assertEquals(0.0, m.get("인트로"), "처음 보는 창은 맨 위");
+		m.put("인트로", 44);
+		m.put("목록", 0);
+		assertEquals(44.0, m.get("인트로"), "다른 창을 거쳐도 그 창 값");
+		m.put("인트로", 0);
+		assertEquals(0.0, m.get("인트로"), "맨 위로 올린 것도 기억한다");
+		m.put("첫 창", 10);
+		for (int i = 0; i < ScrollMemory.MAX; i++) m.put("창 " + i, i + 1);
+		assertEquals(0.0, m.get("첫 창"), "오래된 창부터 잊는다");
 	}
 
 	@Test

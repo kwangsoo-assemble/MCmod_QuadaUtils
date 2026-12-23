@@ -1,6 +1,6 @@
 # quada_utils — 작업 안내
 
-Minecraft 26.4 클라 전용 Fabric 모드 QuadaUtils(mod id `quadautils`) — 하위 폴더 리소스팩 · 셰이더팩 · 경로 무시 규칙 · 다이얼로그 경고 끄기 · 창 제목 · F3 Help 숨기기.
+Minecraft 26.4 클라 전용 Fabric 모드 QuadaUtils(mod id `quadautils`) — 하위 폴더 리소스팩 · 셰이더팩 · 경로 무시 규칙 · 다이얼로그 경고 끄기 · 스크롤 유지 · 창 제목 · F3 Help 숨기기.
 
 - 설계 정본: 하네스 `projects/mc_repositories/design/QuadaUtils/plan.md`(설정 키 2절 · 기능별 설계 3절 · 상수 6절)
 - 빌드: `JAVA_HOME="C:/Program Files/Java/jdk-25.0.4.1+1" ./gradlew build` → `build/libs/quadautils-<판>+26.4.jar` · 단위 시험(JUnit)이 같이 돈다

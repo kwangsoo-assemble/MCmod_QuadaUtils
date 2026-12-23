@@ -3,6 +3,7 @@
 	"quadautils.config.resource_nested": "Nested resource packs",
 	"quadautils.config.shader_nested": "Nested shader packs",
 	"quadautils.config.hide_warning": "Hide dialog warning",
+	"quadautils.config.keep_scroll": "Keep dialog scroll",
 	"quadautils.config.hide_help": "Hide F3 Help",
 	"quadautils.config.window_title": "Custom window title",
 	"quadautils.config.title_format": "Window title format",

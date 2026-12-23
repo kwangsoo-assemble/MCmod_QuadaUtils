@@ -65,6 +65,7 @@ public final class QuConfig {
 
 	public static final class Dialog {
 		public boolean hideWarning = true;
+		public boolean keepScroll = true;
 	}
 
 	public static final class WindowTitle {
